@@ -1,4 +1,4 @@
- #include "adc.h"
+#include "adc.h"
  #include "delay.h"
  
  void My_Adc_Init()
@@ -8,7 +8,7 @@
 	 
 	 RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA|RCC_APB2Periph_ADC1,ENABLE);
 	 
-	 //PA1Ä£ÄâÍ¨µÀÊäÈëÒý½Å
+	 //PA1Ä£ï¿½ï¿½Í¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	 d.GPIO_Pin = GPIO_Pin_1;
 	 d.GPIO_Mode = GPIO_Mode_AIN;
 	 GPIO_Init(GPIOA,&d);
@@ -16,22 +16,22 @@
 	 ADC_DeInit(ADC1);
 	 
 	 a.ADC_Mode = ADC_Mode_Independent;
-	 a.ADC_ScanConvMode = DISABLE;//Ä£Êý×ª»»¹¤×÷ÔÚµ¥Í¨µÀÄ£Ê½
-	 a.ADC_ContinuousConvMode = DISABLE;//Ä£Êý×ª»»¹¤×÷ÔÚµ¥´Ê×ª»»Ä£Ê½
-	 a.ADC_ExternalTrigConv = ADC_ExternalTrigConv_None;//Èí¼þ×ª»»
-	 a.ADC_DataAlign = ADC_DataAlign_Right;//Êý¾ÝÓÒ¶ÔÆë
-	 a.ADC_NbrOfChannel = 1;//Ë³Ðò½øÐÐ¹æÔò×ª»»µÄADCÍ¨µÀµÄÊýÄ¿
+	 a.ADC_ScanConvMode = DISABLE;//Ä£ï¿½ï¿½×ªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Úµï¿½Í¨ï¿½ï¿½Ä£Ê½
+	 a.ADC_ContinuousConvMode = DISABLE;//Ä£ï¿½ï¿½×ªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Úµï¿½ï¿½ï¿½×ªï¿½ï¿½Ä£Ê½
+	 a.ADC_ExternalTrigConv = ADC_ExternalTrigConv_None;//ï¿½ï¿½ï¿½ï¿½×ªï¿½ï¿½
+	 a.ADC_DataAlign = ADC_DataAlign_Right;//ï¿½ï¿½ï¿½ï¿½ï¿½Ò¶ï¿½ï¿½ï¿½
+	 a.ADC_NbrOfChannel = 1;//Ë³ï¿½ï¿½ï¿½ï¿½Ð¹ï¿½ï¿½ï¿½×ªï¿½ï¿½ï¿½ï¿½ADCÍ¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¿
 	 ADC_Init(ADC1,&a);
 	 
 	 ADC_Cmd(ADC1,ENABLE);
 	 
 	 ADC_ResetCalibration(ADC1);
 	 
-	 while(ADC_GetResetCalibrationStatus(ADC1));//¸´Î»Ð£×¼ÊÇ·ñÍê³É
+	 while(ADC_GetResetCalibrationStatus(ADC1));//ï¿½ï¿½Î»Ð£×¼ï¿½Ç·ï¿½ï¿½ï¿½ï¿½
 	 
 	 ADC_StartCalibration(ADC1);
 	 
-	 while(ADC_GetCalibrationStatus(ADC1));//ÕýÊ½Ð£×¼ÊÇ·ñÍê³É
+	 while(ADC_GetCalibrationStatus(ADC1));//ï¿½ï¿½Ê½Ð£×¼ï¿½Ç·ï¿½ï¿½ï¿½ï¿½
 	 
 	 //	ADC_SoftwareStartConvCmd(ADC1, ENABLE);
  }
